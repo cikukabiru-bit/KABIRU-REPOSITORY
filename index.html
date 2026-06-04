@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriRada_by_Anne Kabiru - Potato Price Radar</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Know the potato price. Choose the best market. Meet verified buyers. AgriRada provides Kenyan farmers with real-time market opportunities, online and offline.">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Header Section -->
+    <header>
+      <div class="header-top">
+        <div class="logo-section" id="logo-nav">
+          <img src="logo.svg" alt="AgriRada Logo" class="logo-img">
+          <h1 class="app-title" style="font-size: 1.1rem; word-break: break-all;">AgriRada_by_Anne Kabiru</h1>
+        </div>
+        <div class="header-controls">
+          <button class="lang-btn" id="lang-toggle" aria-label="Toggle language to Swahili">KISWAHILI</button>
+          <button class="btn-icon" id="auth-btn" aria-label="User profile or login">👤</button>
+        </div>
+      </div>
+      <div class="header-bottom">
+        <div class="network-badge online" id="net-badge">
+          <span class="dot pulse"></span>
+          <span id="net-text">Online Mode</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area (SPAs views) -->
+    <main>
+      
+      <!-- PWA Install Banner -->
+      <div class="install-banner" id="install-banner">
+        <div>
+          <strong data-en="Install AgriRada" data-sw="Sakinisha AgriRada">Install AgriRada</strong>
+          <p style="font-size: 0.8rem;" data-en="Use offline & save data!" data-sw="Tumia bila mtandao & okoa data!">Use offline & save data!</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="install-btn" style="width: auto;" data-en="Install" data-sw="Sakinisha">Install</button>
+      </div>
+
+      <!-- Offline Notice Banner -->
+      <div class="offline-banner" id="offline-warning">
+        <strong data-en="⚠️ Offline Mode Active" data-sw="⚠️ Upo Nje ya Mtandao">⚠️ Offline Mode Active</strong>
+        <p style="font-size: 0.8rem;" id="offline-time-text">Using last saved market data. Last synced: --</p>
+      </div>
+
+      <!-- 1. LANDING VIEW -->
+      <section class="view active" id="view-landing">
+        <div class="card card-hero">
+          <h2 data-en="Know the Price. Choose the Market. Meet the Buyer." data-sw="Jua Bei. Chagua Soko. Kutana na Mnunuzi.">Know the Price. Choose the Market. Meet the Buyer.</h2>
+          <p data-en="AgriRada helps potato farmers in Kenya maximize profits through smart price comparison, buyer matching, and offline capabilities." data-sw="AgriRada inasaidia wakulima wa viazi nchini Kenya kuongeza faida kupitia kulinganisha bei, kupata wanunuzi, na kufanya kazi bila mtandao.">AgriRada helps potato farmers in Kenya maximize profits through smart price comparison, buyer matching, and offline capabilities.</p>
+        </div>
+
+        <div class="grid-menu">
+          <div class="menu-item" id="menu-prices">
+            <div class="menu-icon-circle">📈</div>
+            <strong data-en="Check Prices" data-sw="Kagua Bei">Check Prices</strong>
+            <span class="text-muted" data-en="Price trends" data-sw="Mielekeo ya bei" style="font-size: 0.75rem;">Price trends</span>
+          </div>
+          <div class="menu-item" id="menu-compare">
+            <div class="menu-icon-circle">⚖️</div>
+            <strong data-en="Compare Markets" data-sw="Linganisha Masoko">Compare Markets</strong>
+            <span class="text-muted" data-en="Find best return" data-sw="Pata faida bora" style="font-size: 0.75rem;">Find best return</span>
+          </div>
+          <div class="menu-item" id="menu-buyers">
+            <div class="menu-icon-circle">🤝</div>
+            <strong data-en="Find Buyers" data-sw="Tafuta Wanunuzi">Find Buyers</strong>
+            <span class="text-muted" data-en="Active demands" data-sw="Wanunuzi hai" style="font-size: 0.75rem;">Active demands</span>
+          </div>
+          <div class="menu-item" id="menu-sync">
+            <div class="menu-icon-circle">🔄</div>
+            <strong data-en="Offline Sync" data-sw="Mawasiliano">Offline Sync</strong>
+            <span class="text-muted" data-en="Status & Cache" data-sw="Hali & Hifadhi" style="font-size: 0.75rem;">Status & Cache</span>
+          </div>
+        </div>
+
+        <div class="card" id="radar-agent-summary-card">
+          <div class="card-title-row">
+            <h3 data-en="📡 Price Radar Advice" data-sw="📡 Ushauri wa Bei">📡 Price Radar Advice</h3>
+            <span class="badge badge-rising" id="radar-market-status" data-en="Active" data-sw="Inafanya kazi">Active</span>
+          </div>
+          <p id="radar-agent-text" style="font-size: 0.9rem;" data-en="Loading smart market insights..." data-sw="Kupakia habari za soko...">Loading smart market insights...</p>
+        </div>
+      </section>
+
+      <!-- 2. PRICE TRENDS VIEW -->
+      <section class="view" id="view-prices">
+        <h2 data-en="Potato Price Trends" data-sw="Mielekeo ya Bei ya Viazi">Potato Price Trends</h2>
+        
+        <div class="card">
+          <div class="form-group">
+            <label for="filter-county" data-en="Filter by Production County" data-sw="Chuja kwa Wilaya/Kaunti">Filter by Production County</label>
+            <select id="filter-county">
+              <option value="all" data-en="All Counties" data-sw="Kaunti Zote">All Counties</option>
+              <option value="Nyandarua">Nyandarua</option>
+              <option value="Nakuru">Nakuru</option>
+              <option value="Meru">Meru</option>
+              <option value="Bomet">Bomet</option>
+              <option value="Narok">Narok</option>
+              <option value="Elgeyo Marakwet">Elgeyo Marakwet</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="trend-list" id="price-trends-list">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div class="card" style="background-color: var(--bg-cream);">
+          <h4 data-en="Radar Market Summary" data-sw="Muhtasari wa Soko la Rada">Radar Market Summary</h4>
+          <p id="price-summary-box" style="font-size: 0.85rem;" data-en="Select filters to see price summary details." data-sw="Chagua vichungi ili kuona maelezo ya bei.">Select filters to see price summary details.</p>
+        </div>
+      </section>
+
+      <!-- 3. BEST MARKET COMPARISON VIEW -->
+      <section class="view" id="view-compare">
+        <h2 data-en="Compare Markets" data-sw="Linganisha Masoko">Compare Markets</h2>
+        <p class="text-muted" data-en="Enter details below to find the market that gives you the highest net return after transport and market fees." data-sw="Weka maelezo hapa chini ili kupata soko litakalokupa faida kubwa zaidi baada ya usafirishaji na gharama za soko.">Enter details below to find the market that gives you the highest net return after transport and market fees.</p>
+
+        <form class="card" id="compare-form" onsubmit="return false;">
+          <div class="form-group">
+            <label for="calc-county" data-en="Your Production County" data-sw="Kaunti Yako">Your Production County</label>
+            <select id="calc-county">
+              <option value="Nyandarua">Nyandarua</option>
+              <option value="Nakuru">Nakuru</option>
+              <option value="Meru">Meru</option>
+              <option value="Bomet">Bomet</option>
+              <option value="Narok">Narok</option>
+              <option value="Elgeyo Marakwet">Elgeyo Marakwet</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="calc-quantity" data-en="Potato Quantity (in kg)" data-sw="Kiasi cha Viazi (kilo)">Potato Quantity (in kg)</label>
+            <div class="input-with-unit">
+              <input type="number" id="calc-quantity" min="10" placeholder="e.g. 1000" required>
+              <span class="input-unit">kg</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="calc-variety" data-en="Variety / Grade" data-sw="Aina ya Viazi / Daraja">Variety / Grade</label>
+            <select id="calc-variety">
+              <option value="Shangi" selected>Shangi (Grade A)</option>
+              <option value="Dutch Robyjn">Dutch Robyjn (Grade A)</option>
+              <option value="Kerr's Pink">Kerr's Pink (Grade B)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="calc-transport" data-en="Total Estimated Transport Cost" data-sw="Gharama ya Usafiri (Kadirio)">Total Estimated Transport Cost</label>
+            <div class="input-with-unit">
+              <input type="number" id="calc-transport" min="0" placeholder="e.g. 5000" required>
+              <span class="input-unit">KES</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="calc-market-cost" data-en="Total Market & Handling Fees" data-sw="Gharama za Soko na Upakiaji">Total Market & Handling Fees</label>
+            <div class="input-with-unit">
+              <input type="number" id="calc-market-cost" min="0" placeholder="e.g. 1500" required>
+              <span class="input-unit">KES</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="btn-calculate" data-en="Calculate Best Return" data-sw="Hesabu Faida Kubwa">Calculate Best Return</button>
+        </form>
+
+        <div class="card" id="compare-results-card" style="display: none;">
+          <h3 data-en="Market Returns Comparison" data-sw="Kulinganisha Mapato ya Masoko">Market Returns Comparison</h3>
+          
+          <div class="comparison-table-wrapper">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th data-en="Market" data-sw="Soko">Market</th>
+                  <th data-en="Price/kg" data-sw="Bei/kg">Price/kg</th>
+                  <th data-en="Gross Value" data-sw="Jumla">Gross Value</th>
+                  <th data-en="Costs" data-sw="Gharama">Costs</th>
+                  <th data-en="Net Return" data-sw="Faida">Net Return</th>
+                </tr>
+              </thead>
+              <tbody id="compare-results-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card" style="background-color: var(--bg-rising); border-color: var(--color-rising); margin-top: 12px;">
+            <strong data-en="💡 Recommendation" data-sw="💡 Pendekezo">💡 Recommendation</strong>
+            <p id="comparison-recommendation" style="font-size: 0.9rem; margin-top: 4px;"></p>
+          </div>
+
+          <p class="text-muted text-center" style="font-style: italic; margin-top: 8px;" data-en="* The final selling decision remains yours." data-sw="* Uamuzi wa mwisho wa kuuza unabaki mikononi mwako.">* The final selling decision remains yours.</p>
+        </div>
+      </section>
+
+      <!-- 4. BUYER DEMAND VIEW -->
+      <section class="view" id="view-buyers">
+        <h2 data-en="Active Buyer Demands" data-sw="Wanunuzi Wenye Mahitaji Sasa">Active Buyer Demands</h2>
+        <p class="text-muted" data-en="Check active buyers and check if your potato quantity meets their requirements. Match and find neighbors to aggregate your harvest if needed." data-sw="Kagua wanunuzi na uangalie kama viazi vyako vinatosha mahitaji yao. Changanya mazao yako na majirani ili kukidhi mahitaji makubwa.">Check active buyers and check if your potato quantity meets their requirements. Match and find neighbors to aggregate your harvest if needed.</p>
+
+        <div class="card">
+          <div class="form-group">
+            <label for="buyer-user-qty" data-en="Enter Your Available Potato Quantity" data-sw="Weka Kiasi cha Viazi Ulivyo Nayo">Enter Your Available Potato Quantity</label>
+            <div class="input-with-unit">
+              <input type="number" id="buyer-user-qty" min="0" placeholder="e.g. 1500">
+              <span class="input-unit">kg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trend-list" id="buyers-list">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- 5. STAFF/ADMIN DASHBOARD -->
+      <section class="view" id="view-staff">
+        <h2 data-en="Staff Dashboard" data-sw="Dashibodi ya Wafanyakazi">Staff Dashboard</h2>
+        
+        <!-- Summary stats -->
+        <div class="dash-grid">
+          <div class="dash-card">
+            <span class="text-muted" data-en="Rising Markets" data-sw="Soko Linalopanda" style="font-size: 0.75rem;">Rising Markets</span>
+            <div class="dash-number" id="stat-rising-markets">0</div>
+          </div>
+          <div class="dash-card">
+            <span class="text-muted" data-en="Falling Markets" data-sw="Soko Linaloshuka" style="font-size: 0.75rem;">Falling Markets</span>
+            <div class="dash-number" id="stat-falling-markets">0</div>
+          </div>
+          <div class="dash-card">
+            <span class="text-muted" data-en="Active Buyers" data-sw="Wanunuzi Hai" style="font-size: 0.75rem;">Active Buyers</span>
+            <div class="dash-number" id="stat-active-buyers">0</div>
+          </div>
+          <div class="dash-card">
+            <span class="text-muted" data-en="Review Cases" data-sw="Kesi za Mapitio" style="font-size: 0.75rem;">Review Cases</span>
+            <div class="dash-number" id="stat-review-cases" style="color: var(--color-falling);">0</div>
+          </div>
+        </div>
+
+        <!-- System Alerts / Human Review cases -->
+        <div class="card" style="border-color: var(--color-alert);">
+          <h3 style="color: var(--color-alert);" data-en="⚠️ Human Review Needed (AI Safety Flags)" data-sw="⚠️ Mapitio ya Kibinadamu (Bendera za Usalama)">⚠️ Human Review Needed (AI Safety Flags)</h3>
+          <p class="text-muted" data-en="Below cases triggered safety guardrails and need human verify before final release or support." data-sw="Kesi hapa chini zilisababisha vizuizi vya usalama na zinahitaji uhakiki wa kibinadamu.">Below cases triggered safety guardrails and need human verify before final release or support.</p>
+          <div class="review-list" id="review-cases-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Form to update prices -->
+        <div class="card">
+          <h3 data-en="Update Market Price Record" data-sw="Sasisha Bei ya Soko">Update Market Price Record</h3>
+          <form id="staff-price-form" onsubmit="return false;">
+            <div class="form-group">
+              <label for="update-market" data-en="Selling Market" data-sw="Soko la Mauzo">Selling Market</label>
+              <select id="update-market">
+                <option value="Nairobi">Nairobi</option>
+                <option value="Nakuru">Nakuru</option>
+                <option value="Mombasa">Mombasa</option>
+                <option value="Eldoret">Eldoret</option>
+                <option value="Kisumu">Kisumu</option>
+                <option value="Karatina/Nyeri">Karatina/Nyeri</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="update-price" data-en="New Price per kg" data-sw="Bei Mpya kwa kilo">New Price per kg</label>
+              <div class="input-with-unit">
+                <input type="number" id="update-price" min="5" placeholder="e.g. 45" required>
+                <span class="input-unit">KES</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="update-trend" data-en="Trend Direction" data-sw="Mwelekeo wa Bei">Trend Direction</label>
+              <select id="update-trend">
+                <option value="Rising" data-en="Rising" data-sw="Inapanda">Rising</option>
+                <option value="Stable" data-en="Stable" data-sw="Imetulia">Stable</option>
+                <option value="Falling" data-en="Falling" data-sw="Inashuka">Falling</option>
+              </select>
+            </div>
+            <button class="btn btn-secondary" id="btn-save-price" data-en="Update Price" data-sw="Sasisha Bei">Update Price</button>
+          </form>
+        </div>
+
+        <!-- Form to add buyer demand -->
+        <div class="card">
+          <h3 data-en="Add / Edit Buyer Demand" data-sw="Weka / Badilisha Mnunuzi">Add / Edit Buyer Demand</h3>
+          <form id="staff-buyer-form" onsubmit="return false;">
+            <div class="form-group">
+              <label for="buyer-name" data-en="Buyer Name / Type" data-sw="Jina la Mnunuzi / Aina">Buyer Name / Type</label>
+              <input type="text" id="buyer-name" placeholder="e.g. Nyandarua Chips Factory" required>
+            </div>
+            <div class="form-group">
+              <label for="buyer-location" data-en="Location (Market/County)" data-sw="Eneo (Soko/Kaunti)">Location (Market/County)</label>
+              <input type="text" id="buyer-location" placeholder="e.g. Nairobi" required>
+            </div>
+            <div class="form-group">
+              <label for="buyer-qty" data-en="Required Quantity" data-sw="Kiasi Kinachohitajika">Required Quantity</label>
+              <div class="input-with-unit">
+                <input type="number" id="buyer-qty" min="10" placeholder="e.g. 5000" required>
+                <span class="input-unit">kg</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="buyer-min-qty" data-en="Minimum Acceptable Supply" data-sw="Kiasi cha Chini cha Kufikisha">Minimum Acceptable Supply</label>
+              <div class="input-with-unit">
+                <input type="number" id="buyer-min-qty" min="10" placeholder="e.g. 1000" required>
+                <span class="input-unit">kg</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="buyer-deadline" data-en="Deadline Days" data-sw="Mwisho wa Siku">Deadline Days</label>
+              <input type="number" id="buyer-deadline" min="1" placeholder="e.g. 5" required>
+            </div>
+            <div class="form-group">
+              <label for="buyer-quality" data-en="Quality / Grade Needed" data-sw="Ubora unaohitajika">Quality / Grade Needed</label>
+              <input type="text" id="buyer-quality" value="Grade A, Shangi, Clean" required>
+            </div>
+            <div class="form-group">
+              <label for="buyer-verified" data-en="Buyer Status" data-sw="Hali ya Mnunuzi">Buyer Status</label>
+              <select id="buyer-verified">
+                <option value="unverified" data-en="Unverified Buyer" data-sw="Hajathibitishwa">Unverified Buyer</option>
+                <option value="verified" data-en="Verified Buyer" data-sw="Amethibitishwa">Verified Buyer</option>
+              </select>
+            </div>
+            <button class="btn btn-secondary" id="btn-save-buyer" data-en="Add Buyer Demand" data-sw="Ongeza Mahitaji ya Mnunuzi">Add Buyer Demand</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 6. OFFLINE / SYNC STATUS VIEW -->
+      <section class="view" id="view-sync">
+        <h2 data-en="Offline Status & Sync Center" data-sw="Hifadhi na Maingiliano">Offline Status & Sync Center</h2>
+        
+        <div class="card text-center" id="sync-card-status">
+          <div class="menu-icon-circle" id="sync-icon-display" style="margin: 0 auto; width: 60px; height: 60px; font-size: 2rem;">🔄</div>
+          <h3 id="sync-status-title" style="margin-top: 10px;" data-en="Data Cached & Synced" data-sw="Data Imehifadhiwa">Data Cached & Synced</h3>
+          <p class="text-muted" id="sync-status-details">Last sync: Just now</p>
+          <button class="btn btn-primary" id="btn-sync-now" style="margin-top: 12px;" data-en="Sync Data Now" data-sw="Leta Data Sasa">Sync Data Now</button>
+        </div>
+
+        <div class="card">
+          <h3 data-en="Saved Offline Inquiries" data-sw="Maswali uliyohifadhi ukiwa nje ya mtandao">Saved Offline Inquiries</h3>
+          <p class="text-muted" data-en="These inquiries were made while you were offline. They will sync automatically once internet connection is restored." data-sw="Maswali haya uliyajaza ukiwa nje ya mtandao. Yatatuma moja kwa moja mtandao ukirudi.">These inquiries were made while you were offline. They will sync automatically once internet connection is restored.</p>
+          <div class="review-list" id="offline-inquiry-list" style="margin-top: 10px;">
+            <!-- Pending local submissions -->
+          </div>
+        </div>
+
+        <div class="card" style="background-color: var(--bg-cream);">
+          <h4 data-en="Clear Cached Data" data-sw="Futa Data Iliyohifadhiwa">Clear Cached Data</h4>
+          <p class="text-muted" data-en="If you want to clear cached market files and refresh all data, use the button below." data-sw="Ikiwa unataka kufuta faili za bei zilizohifadhiwa na kuanza upya.">If you want to clear cached market files and refresh all data, use the button below.</p>
+          <button class="btn btn-secondary btn-sm" id="btn-clear-cache" style="margin-top: 8px; border-color: var(--color-falling); color: var(--color-falling);" data-en="Clear Local Cache" data-sw="Futa Hifadhi ya Ndani">Clear Local Cache</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-links">
+        <button class="footer-link" id="btn-privacy" data-en="Privacy Settings (TRACK/OASIS)" data-sw="Mipangilio ya Faragha (TRACK/OASIS)">Privacy Settings (TRACK/OASIS)</button>
+        <button class="footer-link" id="btn-ussd-help" data-en="Feature Phone / USSD Access" data-sw="Matumizi ya USSD kwa simu za kitochi">Feature Phone / USSD Access</button>
+      </div>
+      <div class="text-center" style="font-size: 0.75rem; color: var(--text-muted);">
+        &copy; 2026 AgriRada. <span data-en="Supporting food security and farmer wealth." data-sw="Kusaidia usalama wa chakula na utajiri wa mkulima.">Supporting food security and farmer wealth.</span>
+      </div>
+    </footer>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-tab active" id="tab-landing" aria-label="Go to Home">
+        <span class="nav-tab-icon">🏠</span>
+        <span data-en="Home" data-sw="Mwanzo">Home</span>
+      </button>
+      <button class="nav-tab" id="tab-prices" aria-label="Go to Prices">
+        <span class="nav-tab-icon">📈</span>
+        <span data-en="Prices" data-sw="Bei">Prices</span>
+      </button>
+      <button class="nav-tab" id="tab-compare" aria-label="Go to Comparison">
+        <span class="nav-tab-icon">⚖️</span>
+        <span data-en="Compare" data-sw="Linganisha">Compare</span>
+      </button>
+      <button class="nav-tab" id="tab-buyers" aria-label="Go to Buyers">
+        <span class="nav-tab-icon">🤝</span>
+        <span data-en="Buyers" data-sw="Wanunuzi">Buyers</span>
+      </button>
+      <button class="nav-tab" id="tab-staff" aria-label="Go to Staff dashboard">
+        <span class="nav-tab-icon">⚙️</span>
+        <span data-en="Staff" data-sw="Wafanyakazi">Staff</span>
+      </button>
+    </nav>
+
+    <!-- Drawer/Modal: Authentication -->
+    <div class="modal-overlay" id="auth-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="auth-modal-title" data-en="Farmer Login" data-sw="Ingia kama Mkulima">Farmer Login</h3>
+          <button class="btn-icon" id="btn-close-auth">&times;</button>
+        </div>
+        <p class="text-muted" data-en="Log in to save your searches, preferred production county, and default language." data-sw="Ingia ili uhifadhi utafutaji wako, kaunti unayopendelea, na lugha yako ya chaguo.">Log in to save your searches, preferred production county, and default language.</p>
+        
+        <form id="auth-form" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+          <div class="form-group" id="phone-group">
+            <label for="auth-phone" data-en="Phone Number" data-sw="Nambari ya Simu">Phone Number</label>
+            <input type="tel" id="auth-phone" placeholder="e.g. 0712345678" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="auth-county" data-en="Your Preferred County" data-sw="Kaunti Yako Unayoipendelea">Your Preferred County</label>
+            <select id="auth-county">
+              <option value="Nyandarua">Nyandarua</option>
+              <option value="Nakuru">Nakuru</option>
+              <option value="Meru">Meru</option>
+              <option value="Bomet">Bomet</option>
+              <option value="Narok">Narok</option>
+              <option value="Elgeyo Marakwet">Elgeyo Marakwet</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="flex-direction: row; align-items: flex-start; gap: 8px;">
+            <input type="checkbox" id="auth-consent" style="width: auto; margin-top: 4px;" required checked>
+            <label for="auth-consent" style="font-size: 0.8rem; font-weight: normal;" data-en="I consent to AgriRada storing my phone number and county choice for app usage and calculations under the TRACK/OASIS guidelines." data-sw="Natoa idhini kwa AgriRada kuhifadhi nambari yangu ya simu na kaunti ili kurahisisha utendaji kazi wa mfumo kulingana na sheria za TRACK/OASIS.">I consent to AgriRada storing my phone number and county choice for app usage and calculations under the TRACK/OASIS guidelines.</label>
+          </div>
+
+          <button class="btn btn-primary" id="btn-auth-submit" data-en="Login & Save Preferences" data-sw="Ingia & Hifadhi Chaguzi">Login & Save Preferences</button>
+        </form>
+
+        <div id="auth-user-profile" style="display: none; flex-direction: column; gap: 12px;">
+          <div style="background-color: var(--bg-cream); padding: 12px; border-radius: var(--border-radius-sm); border: 1px solid var(--border-light);">
+            <p><strong data-en="Logged in phone:" data-sw="Simu uliyoingia nayo:">Logged in phone:</strong> <span id="logged-in-phone-text"></span></p>
+            <p><strong data-en="Preferred county:" data-sw="Kaunti unayopendelea:">Preferred county:</strong> <span id="logged-in-county-text"></span></p>
+          </div>
+          <button class="btn btn-secondary" id="btn-logout" data-en="Logout" data-sw="Toka kwenye akaunti">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer/Modal: Privacy (TRACK/OASIS) -->
+    <div class="modal-overlay" id="privacy-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 data-en="Privacy Settings (TRACK/OASIS)" data-sw="Mipangilio ya Faragha">Privacy Settings (TRACK/OASIS)</h3>
+          <button class="btn-icon" id="btn-close-privacy">&times;</button>
+        </div>
+        <p class="text-muted" data-en="AgriRada follows strict user privacy and fairness standards to protect Kenyan farmers." data-sw="AgriRada inafuata sheria kali za kulinda faragha ya mkulima na usawa nchini Kenya.">AgriRada follows strict user privacy and fairness standards to protect Kenyan farmers.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
+          <div class="card" style="gap: 6px; padding: 12px; background-color: var(--bg-cream);">
+            <strong data-en="Data Privacy & Fair Practices" data-sw="Kulinda Data na Usawa">Data Privacy & Fair Practices</strong>
+            <p style="font-size: 0.8rem;" data-en="We anonymize all farmer locations and contact numbers in our system reports. Staff can only see aggregated demand, never individual details." data-sw="Tunasimba eneo na nambari za simu za wakulima kwenye ripoti za jumla za wafanyakazi ili kuzuia matumizi mabaya.">We anonymize all farmer locations and contact numbers in our system reports. Staff can only see aggregated demand, never individual details.</p>
+          </div>
+
+          <div class="form-group" style="flex-direction: row; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 12px;">
+            <div>
+              <strong data-en="Telemetry & Usage Analytics" data-sw="Hifadhi ya Matumizi">Telemetry & Usage Analytics</strong>
+              <p class="text-muted" style="font-size: 0.75rem;" data-en="Send anonymous usage metrics to improve AgriRada's offline engine." data-sw="Tuma takwimu za matumizi zisizojulikana ili kuboresha mfumo.">Send anonymous usage metrics to improve AgriRada's offline engine.</p>
+            </div>
+            <input type="checkbox" id="privacy-analytics" style="width: auto;" checked>
+          </div>
+
+          <div style="display: flex; gap: 8px; margin-top: 8px;">
+            <button class="btn btn-secondary btn-sm" id="btn-pause-data" data-en="Pause Data Sharing" data-sw="Sitisha Data kwa Muda">Pause Data Sharing</button>
+            <button class="btn btn-secondary btn-sm" id="btn-delete-data" style="border-color: var(--color-falling); color: var(--color-falling);" data-en="Delete My Data" data-sw="Futa Data Yangu">Delete My Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer/Modal: Feature Phone / USSD Info -->
+    <div class="modal-overlay" id="ussd-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 data-en="Feature Phone / USSD Access" data-sw="Huduma ya USSD kwa Simu za Kitochi">Feature Phone / USSD Access</h3>
+          <button class="btn-icon" id="btn-close-ussd">&times;</button>
+        </div>
+        <p class="text-muted" data-en="No smartphone? No internet? You can access the exact same potato radar system on basic feature phones (Kabambe)." data-sw="Huna simu janja? Huna mtandao? Unaweza kupata huduma hizi za bei ya viazi kwa kutumia simu za kitochi bila mtandao.">No smartphone? No internet? You can access the exact same potato radar system on basic feature phones (Kabambe).</p>
+        
+        <div class="card text-center" style="background-color: var(--bg-cream); border: 2px dashed var(--primary); padding: 20px; margin-top: 10px;">
+          <h2 style="font-size: 1.8rem; letter-spacing: 1px; color: var(--primary);">*384*45#</h2>
+          <p class="text-muted" style="margin-top: 6px;" data-en="Dial this USSD code on Safaricom or Airtel (Free of charge) to check price trends and submit buyer matches via text." data-sw="Piga nambari hii kwenye mtandao wa Safaricom au Airtel (Bure) ili ukague bei na kukutana na wanunuzi kupitia ujumbe.">Dial this USSD code on Safaricom or Airtel (Free of charge) to check price trends and submit buyer matches via text.</p>
+        </div>
+
+        <div style="margin-top: 8px;">
+          <h4 data-en="How it works via SMS:" data-sw="Jinsi inavyofanya kazi kwa SMS:">How it works via SMS:</h4>
+          <ol style="margin-left: 20px; font-size: 0.85rem; margin-top: 6px; display: flex; flex-direction: column; gap: 4px;">
+            <li data-en="Send RADA prices to 20450 to get a price summary." data-sw="Tuma neno RADA bei kwenda nambari 20450 kupata bei za sasa.">Send RADA prices to 20450 to get a price summary.</li>
+            <li data-en="Send RADA compare [county] [quantity] to find the best market." data-sw="Tuma RADA linganisha [kaunti] [kiasi] kupata soko bora.">Send RADA compare [county] [quantity] to find the best market.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer/Modal: Contact Buyer & Inquiry confirmation -->
+    <div class="modal-overlay" id="buyer-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 data-en="Submit Buyer Inquiry" data-sw="Tuma Swali kwa Mnunuzi">Submit Buyer Inquiry</h3>
+          <button class="btn-icon" id="btn-close-buyer-modal">&times;</button>
+        </div>
+        <p class="text-muted" data-en="Register your interest in selling to this buyer. The Buyer Match Agent will review your details." data-sw="Sajili nia yako ya kuuzia mnunuzi huyu. Wakala wa Kulinganisha atapitia maelezo yako.">Register your interest in selling to this buyer. The Buyer Match Agent will review your details.</p>
+        
+        <form id="buyer-inquiry-form" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+          <input type="hidden" id="inquiry-buyer-idx">
+          
+          <div style="background-color: var(--bg-cream); padding: 12px; border-radius: var(--border-radius-sm); border: 1px solid var(--border-light); font-size: 0.85rem;">
+            <p><strong data-en="Target Buyer:" data-sw="Mnunuzi Lengo:">Target Buyer:</strong> <span id="inquiry-buyer-name"></span></p>
+            <p><strong data-en="Buyer Location:" data-sw="Mahali pa Mnunuzi:">Buyer Location:</strong> <span id="inquiry-buyer-location"></span></p>
+            <p><strong data-en="Required Quantity:" data-sw="Kiasi kinachohitajika:">Required Quantity:</strong> <span id="inquiry-buyer-qty"></span></p>
+          </div>
+
+          <div class="form-group">
+            <label for="inquiry-phone" data-en="Your Phone Number" data-sw="Nambari Yako ya Simu">Your Phone Number</label>
+            <input type="tel" id="inquiry-phone" placeholder="e.g. 0712345678" required>
+          </div>
+
+          <div class="form-group">
+            <label for="inquiry-qty" data-en="Your Selling Quantity" data-sw="Kiasi cha Viazi Unachouza">Your Selling Quantity</label>
+            <div class="input-with-unit">
+              <input type="number" id="inquiry-qty" min="10" required>
+              <span class="input-unit">kg</span>
+            </div>
+          </div>
+
+          <div class="form-group" style="flex-direction: row; align-items: flex-start; gap: 8px;">
+            <input type="checkbox" id="inquiry-consent" style="width: auto; margin-top: 4px;" required checked>
+            <label for="inquiry-consent" style="font-size: 0.8rem; font-weight: normal;" data-en="I understand that submitting this inquiry does not guarantee a contract. I confirm all information is accurate." data-sw="Naelewa kuwa kutuma hili swali hakuhakikishi mkataba. Nathibitisha taarifa zote ni sahihi.">I understand that submitting this inquiry does not guarantee a contract. I confirm all information is accurate.</label>
+          </div>
+
+          <button class="btn btn-primary" id="btn-submit-inquiry" data-en="Submit Inquiry" data-sw="Tuma Swali Sasa">Submit Inquiry</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "short_name": "AgriRada_by_Anne Kabiru",
+  "name": "AgriRada by Anne Kabiru - Potato Market Finder",
+  "description": "Know the price, choose the market, meet the buyer. A mobile-first agritech portal for Kenyan potato farmers.",
+  "icons": [
+    {
+      "src": "logo.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#faf8f5",
+  "theme_color": "#2e7d32",
+  "display": "standalone",
+  "orientation": "portrait"
+}

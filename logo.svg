@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4caf50" />
+      <stop offset="100%" stop-color="#2e7d32" />
+    </linearGradient>
+    <linearGradient id="radarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffb300" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#ff8f00" stop-opacity="0.1" />
+    </linearGradient>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f5efe6" />
+    </radialGradient>
+  </defs>
+
+  <!-- Circular background -->
+  <circle cx="256" cy="256" r="240" fill="url(#bgGrad)" stroke="#795548" stroke-width="12" />
+
+  <!-- Radar sweep lines -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="8 8" opacity="0.3" />
+  <circle cx="256" cy="256" r="120" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6 6" opacity="0.4" />
+  <circle cx="256" cy="256" r="60" fill="none" stroke="#2e7d32" stroke-width="2" opacity="0.5" />
+
+  <!-- Radar sweep wedge -->
+  <path d="M256,256 L256,76 A180,180 0 0,1 383,128 Z" fill="url(#radarGrad)" />
+  <line x1="256" y1="256" x2="383" y2="128" stroke="#ffb300" stroke-width="4" />
+
+  <!-- Potato Plant / Leaves Centerpiece -->
+  <g transform="translate(256, 320)">
+    <!-- Soil mound -->
+    <path d="M-120,30 Q0,-10 120,30 Z" fill="#795548" />
+    
+    <!-- Main stem -->
+    <path d="M0,0 Q-10,-50 0,-100" fill="none" stroke="#8d6e63" stroke-width="10" stroke-linecap="round" />
+    <path d="M0,-30 Q10,-70 -10,-120" fill="none" stroke="#4caf50" stroke-width="6" stroke-linecap="round" />
+
+    <!-- Potato tubers under soil (semi-visible, translucent) -->
+    <ellipse cx="-50" cy="40" rx="35" ry="22" fill="#d7ccc8" stroke="#8d6e63" stroke-width="3" opacity="0.9" transform="rotate(-15 -50 40)" />
+    <ellipse cx="40" cy="35" rx="30" ry="20" fill="#ffe082" stroke="#ffb300" stroke-width="3" opacity="0.9" transform="rotate(20 40 35)" />
+    
+    <!-- Leaf 1 (Left) -->
+    <path d="M-8,-80 C-45,-90 -60,-50 -10,-45 C-5,-45 -5,-70 -8,-80 Z" fill="url(#leafGrad)" stroke="#1b5e20" stroke-width="2" />
+    <!-- Leaf 2 (Right) -->
+    <path d="M5,-95 C45,-105 60,-65 10,-60 C5,-60 5,-85 5,-95 Z" fill="url(#leafGrad)" stroke="#1b5e20" stroke-width="2" />
+    <!-- Leaf 3 (Top) -->
+    <path d="M-10,-125 C-30,-165 30,-165 10,-125 C0,-115 0,-115 -10,-125 Z" fill="url(#leafGrad)" stroke="#1b5e20" stroke-width="2" />
+  </g>
+
+  <!-- Typography -->
+  <text x="256" y="470" font-family="'Outfit', 'Inter', sans-serif" font-size="42" font-weight="900" fill="#2e7d32" text-anchor="middle" letter-spacing="4">AGRIRADA</text>
+</svg>
